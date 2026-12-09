@@ -1,8 +1,12 @@
+"""
+Writes a single text entry to entry.txt in the output directory.
+The entry describes a standup moment with screen share revealing job board tabs.
+"""
 import os
 
-def main():
-    text = 'The standup froze when his screen share revealed forty-seven tabs, three pinned to job boards. "Can everyone see my—"\n'
-    
+ENTRY_TEXT = 'The standup froze when his screen share revealed forty-seven tabs, three pinned to job boards. "Can everyone see my—"\n'
+
+def write_entry(text):
     output_dir = "/output"
     if not os.path.isdir(output_dir):
         output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
@@ -13,4 +17,4 @@ def main():
         f.write(text)
 
 if __name__ == "__main__":
-    main()
+    write_entry(ENTRY_TEXT)
